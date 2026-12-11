@@ -1,0 +1,31 @@
+name: Label feedback by category
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    if: contains(github.event.issue.labels.*.name, 'feedback')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Add the category label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          category=$(printf '%s\n' "$BODY" | awk '/^### Category/{getline; getline; print; exit}' | tr -d '[:space:]')
+          case "$category" in
+            error|loop|missing_capability|unclear_tool|other) ;;
+            *) echo "::notice::No known category ('$category'), no label added"; exit 0 ;;
+          esac
+          for other in error loop missing_capability unclear_tool other; do
+            [ "$other" = "$category" ] || gh issue edit "$ISSUE" --remove-label "feedback:$other" 2>/dev/null || true
+          done
+          gh issue edit "$ISSUE" --add-label "feedback:$category"
+          echo "Labelled feedback:$category"
