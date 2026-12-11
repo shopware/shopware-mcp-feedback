@@ -1,0 +1,49 @@
+name: MCP feedback
+description: A report from the feedback tool of the Shopware MCP server (shopware-mcp-feedback).
+title: "MCP feedback: "
+labels:
+  - feedback
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The Shopware MCP server prefilled this form.
+        It removed ids, emails, URLs, hosts, IP addresses and long numbers before you got the link.
+        Please read every field before you submit: this repository is public.
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      description: One of error, loop, missing_capability, unclear_tool, other.
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What the user wanted to achieve.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: The tool calls, oldest first, and what came of each.
+  - type: textarea
+    id: errors
+    attributes:
+      label: Errors
+      description: The errors the tools returned. Parameter values are removed.
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Shopware version, protocol revision, client, toolsets and the extensions involved.
